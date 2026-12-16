@@ -1,16 +1,16 @@
-import { COUNTRIES, countryByCode } from "@/platform/countries";
+import { countryByCode } from "@/platform/countries";
 import type { AfricanCountryCode, FacilityCategory, FacilityRecord } from "@/platform/types";
 import { CATEGORY_LABELS, STATUS_LABELS } from "@/platform/types";
 
 const CATEGORY_COLORS: Record<FacilityCategory, string> = {
-  healthcare: "#1d4ed8",
-  education: "#0f766e",
-  government: "#0b1f3a",
-  pathway: "#475569",
-  transport: "#b45309",
-  sanitation: "#7c3aed",
-  recreation: "#047857",
-  community: "#0369a1",
+  healthcare: "#1f6b5a",
+  education: "#3e5344",
+  government: "#1b3328",
+  pathway: "#6b6256",
+  transport: "#8f4e32",
+  sanitation: "#4d6270",
+  recreation: "#4f7a3e",
+  community: "#7a5b3a",
 };
 
 function googleEmbedUrl(facility: FacilityRecord | undefined, countryCode: AfricanCountryCode | "all"): string {
@@ -43,14 +43,16 @@ export function AccessibilityMap({
     : "https://www.google.com/maps";
 
   return (
-    <div className="overflow-hidden border border-border bg-surface">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
-        <p className="text-sm font-semibold text-navy">
-          Google Maps
-          {selected ? ` · ${selected.name}` : ""}
-        </p>
+    <div className="overflow-hidden rounded-lg border border-border bg-surface shadow-md">
+      <div className="flex flex-wrap items-end justify-between gap-3 bg-navy px-4 py-3 text-primary-fg">
+        <div>
+          <p className="text-xs font-semibold tracking-[0.14em] text-sage uppercase">Google Maps</p>
+          <p className="font-display text-lg font-medium leading-snug">
+            {selected ? selected.name : "Demonstration coverage"}
+          </p>
+        </div>
         <a
-          className="text-sm font-semibold text-primary"
+          className="text-sm font-semibold text-primary-fg underline decoration-accent underline-offset-4"
           href={mapsLink}
           target="_blank"
           rel="noreferrer"
@@ -61,48 +63,60 @@ export function AccessibilityMap({
       <iframe
         title={selected ? `Google Maps: ${selected.name}` : "Google Maps of Africa"}
         src={src}
-        className="h-[min(72vh,40rem)] w-full border-0"
+        className="h-[min(72vh,40rem)] w-full border-0 bg-sage"
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
       />
       {selected ? (
-        <div className="grid gap-2 border-t border-border px-4 py-3 text-sm sm:grid-cols-3">
+        <div className="grid gap-3 border-t border-border bg-surface-inset px-4 py-4 text-sm sm:grid-cols-3">
           <p>
-            <span className="font-semibold">Wheelchair access: </span>
-            {STATUS_LABELS[selected.features.wheelchairAccess]}
+            <span className="block text-xs font-semibold tracking-wide text-sage-deep uppercase">Wheelchair access</span>
+            <span className="mt-1 block font-semibold text-fg">{STATUS_LABELS[selected.features.wheelchairAccess]}</span>
           </p>
           <p>
-            <span className="font-semibold">Pathways: </span>
-            {STATUS_LABELS[selected.features.accessiblePathways]}
+            <span className="block text-xs font-semibold tracking-wide text-sage-deep uppercase">Pathways</span>
+            <span className="mt-1 block font-semibold text-fg">{STATUS_LABELS[selected.features.accessiblePathways]}</span>
           </p>
           <p>
-            <span className="font-semibold">Roads and approaches: </span>
-            {CATEGORY_LABELS[selected.category] === CATEGORY_LABELS.pathway
-              ? STATUS_LABELS[selected.features.accessiblePathways]
-              : "Shown on the Google map around this building"}
+            <span className="block text-xs font-semibold tracking-wide text-sage-deep uppercase">Roads and approaches</span>
+            <span className="mt-1 block font-semibold text-fg">
+              {CATEGORY_LABELS[selected.category] === CATEGORY_LABELS.pathway
+                ? STATUS_LABELS[selected.features.accessiblePathways]
+                : "Shown on the Google map around this building"}
+            </span>
           </p>
         </div>
       ) : (
         <p className="px-4 py-3 text-sm text-fg-muted">No demonstration buildings match this view.</p>
       )}
       {facilities.length > 0 ? (
-        <div className="flex gap-2 overflow-x-auto border-t border-border px-3 py-3">
-          {facilities.map((facility) => (
-            <button
-              key={facility.id}
-              type="button"
-              className="min-h-12 shrink-0 rounded-lg border px-3 text-left text-sm font-semibold"
-              style={{
-                borderColor: facility.id === selected?.id ? CATEGORY_COLORS[facility.category] : undefined,
-              }}
-              onClick={() => onSelect(facility.id)}
-            >
-              {facility.name}
-              <span className="mt-0.5 block text-xs font-medium text-fg-muted">
-                {facility.city} · {STATUS_LABELS[facility.features.wheelchairAccess]}
-              </span>
-            </button>
-          ))}
+        <div className="flex gap-2 overflow-x-auto border-t border-border bg-surface px-3 py-3">
+          {facilities.map((facility) => {
+            const active = facility.id === selected?.id;
+            return (
+              <button
+                key={facility.id}
+                type="button"
+                className={`min-h-12 shrink-0 rounded-md border px-3 text-left text-sm font-semibold shadow-sm transition-colors ${active ? "bg-accent-muted" : "bg-surface-raised"}`}
+                style={{
+                  borderColor: active ? CATEGORY_COLORS[facility.category] : undefined,
+                }}
+                onClick={() => onSelect(facility.id)}
+              >
+                <span className="flex items-center gap-2">
+                  <span
+                    className="size-2 shrink-0 rounded-full"
+                    style={{ background: CATEGORY_COLORS[facility.category] }}
+                    aria-hidden
+                  />
+                  {facility.name}
+                </span>
+                <span className="mt-0.5 block text-xs font-medium text-fg-muted">
+                  {facility.city} · {STATUS_LABELS[facility.features.wheelchairAccess]}
+                </span>
+              </button>
+            );
+          })}
         </div>
       ) : null}
     </div>
@@ -115,7 +129,7 @@ export function MapLegend() {
       {(Object.keys(CATEGORY_COLORS) as FacilityCategory[]).map((category) => (
         <li key={category} className="flex items-center gap-2 text-sm text-fg">
           <span
-            className="size-3 shrink-0 rounded-full"
+            className="size-2.5 shrink-0 rounded-full ring-2 ring-sage"
             style={{ background: CATEGORY_COLORS[category] }}
             aria-hidden
           />

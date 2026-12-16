@@ -21,32 +21,17 @@ npm run preview -w @mara/web
 
 ## Vercel
 
-Use **one** of these setups (not both):
+Import the GitHub repository and leave **Root Directory** empty. The root `vercel.json` already sets install, `npm run build:production`, and output `apps/web/dist`. Do not also set the root to `apps/web` — that second `vercel.json` is only for a project whose root is the web app, and using both causes the wrong output folder.
 
-**Option A — Root Directory `apps/web` (recommended on the import screen)**
+Node.js 20 or newer (see `engines` in the root `package.json`). The production build downloads the AI models, so the first deploy can take several minutes.
 
-| Setting | Value |
-|--------|--------|
-| Root Directory | `apps/web` |
-| Framework | Vite |
-| Install Command | `cd ../.. && npm install` (or leave blank to use `apps/web/vercel.json`) |
-| Build Command | `npm run build:production` |
-| Output Directory | **`dist`** (not `apps/web/dist`) |
-| Environment variables | **None** — delete any `EXAMPLE_NAME` placeholder |
+Environment variables are optional. The map and on-device tools deploy without them. Add these in Project → Settings → Environment Variables **before** the build if you want Google sign-in (Vite inlines `VITE_` values at build time):
 
-**Option B — Repository root**
+- `VITE_GOOGLE_CLIENT_ID` — Web client ID from Google Cloud. Under Authorized JavaScript origins, add `https://<your-vercel-domain>` and `http://localhost:5173`.
+- `VITE_OWNER_EMAILS` — comma-separated Google emails that should open the full institutional view, including navigation and facility records.
+- `VITE_API_BASE_URL` — only if you later add an HTTPS API. Localhost is ignored in production.
 
-| Setting | Value |
-|--------|--------|
-| Root Directory | empty |
-| Build Command | `npm run build:production` |
-| Output Directory | `apps/web/dist` |
-
-Root `vercel.json` applies to option B; `apps/web/vercel.json` applies to option A.
-3. **Environment variables** (Project → Settings → Environment Variables):
-   - None required for current features.
-   - Optional: `VITE_API_BASE_URL` = `https://your-api.example.com` (HTTPS only; localhost is ignored in production builds). See `apps/web/.env.example`.
-4. Deploy. After deploy, open `https://<your-domain>/` and deep links such as `/vision`, `/read`, `/settings` (SPA rewrites in `vercel.json`).
+After deploy, open `/`, `/map`, `/navigate`, `/read`, and `/settings`. Those paths are rewritten to `index.html`.
 
 ### Asset size
 

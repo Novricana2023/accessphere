@@ -18,28 +18,21 @@ export function HomePage() {
   useDocumentTitle(appDocumentTitle("Overview"));
 
   return (
-    <div className="space-y-8">
-      <section className="overflow-hidden border border-border bg-surface">
-        <img
-          src="/features/accessphere-cover-v2.jpg"
-          alt="People at a step-free public entrance: one using a white cane on tactile paving, one using a wheelchair, two people using sign language, and one person reading text on a phone."
-          width={1600}
-          height={900}
-          className="block h-56 w-full object-cover object-center sm:h-72 lg:h-80"
-        />
-        <div className="px-5 py-8 sm:px-8">
-          <p className="text-sm font-semibold uppercase tracking-wide text-primary">{APP_TAGLINE}</p>
-          <h1 className="mt-2 max-w-3xl font-bold tracking-tight text-navy">
+    <div className="space-y-12">
+      <section className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(16rem,0.85fr)] lg:gap-12">
+        <div className="max-w-2xl">
+          <p className="text-sm font-semibold tracking-[0.16em] text-accent uppercase">{APP_TAGLINE}</p>
+          <h1 className="mt-4 max-w-xl">
             {APP_NAME} connects people, public infrastructure, institutions, and governments around
             disability inclusion.
           </h1>
-          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-fg-muted">
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-fg-muted">
             Use on-device assistive communication, explore mapped public facilities, document
             accessibility with institutions, and review demonstration intelligence for African
             countries. Malawi is the initial demonstration environment. Coverage elsewhere is sample
             data, not a national census.
           </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Button asChild>
               <Link to="/map">Open accessibility map</Link>
             </Button>
@@ -47,44 +40,65 @@ export function HomePage() {
               <Link to="/assist">Use assistive communication</Link>
             </Button>
           </div>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <li>
-              <Link className="block rounded-lg border border-border px-4 py-3 text-sm font-semibold text-navy no-underline" to="/navigate">
-                Navigation and vision
-                <span className="mt-1 block font-medium text-fg-muted">Spoken guidance from the camera</span>
-              </Link>
-            </li>
-            <li>
-              <Link className="block rounded-lg border border-border px-4 py-3 text-sm font-semibold text-navy no-underline" to="/read">
-                Read text aloud
-                <span className="mt-1 block font-medium text-fg-muted">Menus, signs, and documents</span>
-              </Link>
-            </li>
-            <li>
-              <Link className="block rounded-lg border border-border px-4 py-3 text-sm font-semibold text-navy no-underline" to="/sign">
-                Sign language
-                <span className="mt-1 block font-medium text-fg-muted">Supported signs spoken aloud</span>
-              </Link>
-            </li>
-            <li>
-              <Link className="block rounded-lg border border-border px-4 py-3 text-sm font-semibold text-navy no-underline" to="/settings">
-                Accessibility settings
-                <span className="mt-1 block font-medium text-fg-muted">Larger text, contrast, and speech</span>
-              </Link>
-            </li>
-          </ul>
         </div>
+        <figure className="relative lg:mb-2 lg:translate-y-3">
+          <img
+            src="/features/accessphere-cover-v2.jpg"
+            alt="People at a step-free public entrance: one using a white cane on tactile paving, one using a wheelchair, two people using sign language, and one person reading text on a phone."
+            width={1600}
+            height={900}
+            className="block aspect-[4/5] w-full rounded-lg object-cover shadow-md sm:aspect-[5/4] lg:aspect-[4/5]"
+          />
+          <figcaption className="mt-3 text-sm leading-relaxed text-fg-muted">
+            Step-free arrival, sign language, and reading on a phone — the tools and the map sit in
+            the same product.
+          </figcaption>
+        </figure>
       </section>
+
+      <ul className="grid gap-px overflow-hidden rounded-lg border border-border bg-border shadow-sm sm:grid-cols-2 lg:grid-cols-4">
+        <li className="bg-surface">
+          <Link className="block h-full px-4 py-4 text-navy no-underline transition-colors [@media(hover:hover)]:hover:bg-sage" to="/navigate">
+            <span className="font-display text-xs tracking-[0.14em] text-accent">01</span>
+            <span className="mt-2 block font-display text-lg font-medium">Navigation and vision</span>
+            <span className="mt-1 block text-sm text-fg-muted">Spoken guidance from the camera</span>
+          </Link>
+        </li>
+        <li className="bg-surface">
+          <Link className="block h-full px-4 py-4 text-navy no-underline transition-colors [@media(hover:hover)]:hover:bg-sage" to="/read">
+            <span className="font-display text-xs tracking-[0.14em] text-accent">02</span>
+            <span className="mt-2 block font-display text-lg font-medium">Read text aloud</span>
+            <span className="mt-1 block text-sm text-fg-muted">Menus, signs, and documents</span>
+          </Link>
+        </li>
+        <li className="bg-surface">
+          <Link className="block h-full px-4 py-4 text-navy no-underline transition-colors [@media(hover:hover)]:hover:bg-sage" to="/sign">
+            <span className="font-display text-xs tracking-[0.14em] text-accent">03</span>
+            <span className="mt-2 block font-display text-lg font-medium">Sign language</span>
+            <span className="mt-1 block text-sm text-fg-muted">Supported signs spoken aloud</span>
+          </Link>
+        </li>
+        <li className="bg-surface">
+          <Link className="block h-full px-4 py-4 text-navy no-underline transition-colors [@media(hover:hover)]:hover:bg-sage" to="/settings">
+            <span className="font-display text-xs tracking-[0.14em] text-accent">04</span>
+            <span className="mt-2 block font-display text-lg font-medium">Accessibility settings</span>
+            <span className="mt-1 block text-sm text-fg-muted">Larger text, contrast, and speech</span>
+          </Link>
+        </li>
+      </ul>
 
       <DemoBanner>
         Figures below are from the Accessphere demonstration dataset. Missing information is not
         evidence of non-compliance.
       </DemoBanner>
 
-      <section className="space-y-3">
-        <div className="flex items-center justify-between gap-3">
-          <h2 className="text-xl font-bold text-navy">Malawi buildings on Google Maps</h2>
-          <Link className="text-sm font-semibold text-primary" to="/map">
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold tracking-[0.16em] text-sage-deep uppercase">Field view</p>
+            <h2 className="mt-1">Malawi buildings on Google Maps</h2>
+          </div>
+          <Link className="text-sm font-semibold text-accent underline decoration-accent/40 underline-offset-4" to="/map">
             Open full map
           </Link>
         </div>
@@ -120,26 +134,26 @@ export function HomePage() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <Card>
+        <Card className="bg-navy text-primary-fg [@media(hover:hover)]:hover:shadow-md">
           <CardBody className="space-y-4">
-            <h2 className="text-xl font-bold text-navy">Assistive tools</h2>
-            <p className="text-fg-muted">
+            <h2 className="text-primary-fg">Assistive tools</h2>
+            <p className="text-sage">
               On-device navigation and vision, reading, and sign-language communication. These
               tools still run locally in the browser.
             </p>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link className="font-semibold text-primary" to="/navigate">
+                <Link className="font-semibold text-primary-fg underline decoration-accent underline-offset-4" to="/navigate">
                   Navigation and vision
                 </Link>
               </li>
               <li>
-                <Link className="font-semibold text-primary" to="/read">
+                <Link className="font-semibold text-primary-fg underline decoration-accent underline-offset-4" to="/read">
                   Read printed text
                 </Link>
               </li>
               <li>
-                <Link className="font-semibold text-primary" to="/sign">
+                <Link className="font-semibold text-primary-fg underline decoration-accent underline-offset-4" to="/sign">
                   Sign language
                 </Link>
               </li>
@@ -148,7 +162,7 @@ export function HomePage() {
         </Card>
         <Card>
           <CardBody className="space-y-4">
-            <h2 className="text-xl font-bold text-navy">Map preview</h2>
+            <h2>Map preview</h2>
             <p className="text-fg-muted">
               Sample facilities are concentrated in Malawi, with additional demonstration points in
               Kenya, South Africa, Ghana, and Rwanda.

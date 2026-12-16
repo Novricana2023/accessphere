@@ -8,8 +8,8 @@ export function AboutPage() {
   return (
     <div className="space-y-6">
       <header className="space-y-2">
-        <p className="text-sm font-semibold uppercase tracking-wide text-primary">{APP_TAGLINE}</p>
-        <h1 className="text-3xl font-bold text-navy">About {APP_NAME}</h1>
+        <p className="text-sm font-semibold tracking-[0.16em] text-accent uppercase">{APP_TAGLINE}</p>
+        <h1>About {APP_NAME}</h1>
         <p className="max-w-3xl text-lg text-fg-muted">
           {APP_NAME} is an AI-powered accessibility intelligence prototype for African public services.
           It connects assistive communication, a public accessibility map, community reports, institutional

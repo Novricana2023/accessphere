@@ -13,6 +13,7 @@ import { useMaraSession } from "@/app/runtime";
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { listSpeechVoices, type SpeechVoiceOption } from "@/lib/speech/voices";
 import { cn } from "@/lib/utils";
+import { readVoiceGuide, speakGuide, welcomeSpeech, writeVoiceGuide } from "@/a11y/voiceGuide";
 import { useCallback, useEffect, useState } from "react";
 
 const CATEGORIES: Array<{ id: SpeechRequest["category"]; label: string }> = [
@@ -27,6 +28,43 @@ const CATEGORIES: Array<{ id: SpeechRequest["category"]; label: string }> = [
 
 const fieldClass =
   "min-h-12 w-full rounded-lg border border-border bg-surface px-4 text-lg text-fg";
+
+function VoiceGuideSetting() {
+  const [choice, setChoice] = useState(() => readVoiceGuide() ?? "quiet");
+
+  return (
+    <fieldset className="space-y-4 rounded-lg border border-border bg-surface p-4 sm:p-5">
+      <legend className="px-1 text-xl font-bold">Voice guide</legend>
+      <p className="text-base text-fg-muted">
+        Voice reads “Welcome to Accessphere. How can I help you?” and the buttons on each page.
+        Quiet does not speak that guide.
+      </p>
+      <RadioGroup.Root
+        className="grid gap-3"
+        value={choice}
+        onValueChange={(value) => {
+          const next = value === "voice" ? "voice" : "quiet";
+          setChoice(next);
+          writeVoiceGuide(next);
+          if (next === "voice") {
+            speakGuide(welcomeSpeech(window.location.pathname));
+          }
+        }}
+      >
+        <RadioRow
+          value="voice"
+          label="Voice"
+          description="Speaks a welcome and reads the options on each page."
+        />
+        <RadioRow
+          value="quiet"
+          label="Quiet"
+          description="Does not speak the guide."
+        />
+      </RadioGroup.Root>
+    </fieldset>
+  );
+}
 
 export function SettingsPage() {
   const { prefs, updatePrefs, capabilities } = useMaraSession();
@@ -84,6 +122,7 @@ export function SettingsPage() {
       </header>
 
       <form className="space-y-10" onSubmit={(event) => event.preventDefault()}>
+        <VoiceGuideSetting />
         <fieldset className="space-y-4 rounded-lg border border-border bg-surface p-4 sm:p-5">
           <legend className="px-1 text-xl font-bold">Display</legend>
           <Label htmlFor="text-scale">Text size</Label>

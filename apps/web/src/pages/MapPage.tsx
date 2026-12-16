@@ -52,10 +52,10 @@ export function MapPage() {
     filtered.find((item) => item.id === selectedId) ?? filtered[0];
 
   return (
-    <div className="space-y-6">
-      <header className="space-y-2">
-        <h1 className="font-bold tracking-tight text-navy">Accessibility map</h1>
-        <p className="max-w-3xl text-lg text-fg-muted">
+    <div className="space-y-8">
+      <header className="grid gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-end">
+        <h1>Accessibility map</h1>
+        <p className="max-w-xl text-lg text-fg-muted lg:pb-1">
           Interactive map of demonstration public facilities across selected African countries.
           Malawi is the primary demonstration environment. Other countries show sample points only.
         </p>
@@ -65,7 +65,7 @@ export function MapPage() {
         unavailable.
       </DemoBanner>
 
-      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 rounded-lg border border-border bg-surface p-4 shadow-sm md:grid-cols-2 lg:grid-cols-4">
         <label className="text-sm font-semibold">
           Country
           <select
@@ -115,9 +115,23 @@ export function MapPage() {
         </label>
       </div>
 
-      <div className="flex gap-2">
-        <button type="button" className="min-h-12 rounded-lg border border-border px-4 font-semibold" onClick={() => setView("map")}>Map view</button>
-        <button type="button" className="min-h-12 rounded-lg border border-border px-4 font-semibold" onClick={() => setView("list")}>List view</button>
+      <div className="flex gap-2" role="group" aria-label="Map or list">
+        <button
+          type="button"
+          className={`min-h-12 rounded-md border px-4 font-semibold transition-colors ${view === "map" ? "border-primary bg-primary text-primary-fg shadow-sm" : "border-border-strong bg-surface text-fg"}`}
+          onClick={() => setView("map")}
+          aria-pressed={view === "map"}
+        >
+          Map view
+        </button>
+        <button
+          type="button"
+          className={`min-h-12 rounded-md border px-4 font-semibold transition-colors ${view === "list" ? "border-primary bg-primary text-primary-fg shadow-sm" : "border-border-strong bg-surface text-fg"}`}
+          onClick={() => setView("list")}
+          aria-pressed={view === "list"}
+        >
+          List view
+        </button>
       </div>
       {view === "map" ? (
         <AccessibilityMap
@@ -201,7 +215,7 @@ export function MapPage() {
                   <li key={facility.id}>
                     <button
                       type="button"
-                      className="w-full rounded-md px-2 py-2 text-left text-sm hover:bg-surface-hover"
+                      className={`w-full rounded-md border-s-2 px-3 py-2 text-left text-sm transition-colors ${facility.id === selected?.id ? "border-accent bg-accent-muted" : "border-transparent hover:bg-surface-hover"}`}
                       onClick={() => setSelectedId(facility.id)}
                     >
                       <span className="font-semibold">{facility.name}</span>

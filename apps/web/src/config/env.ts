@@ -35,6 +35,20 @@ export function getApiBaseUrl(): string | null {
   return parsed.origin;
 }
 
+/** Google Identity Services client ID. Optional; the app runs without it. */
+export function getGoogleClientId(): string | null {
+  const raw = import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim();
+  return raw || null;
+}
+
+/** Emails that should see the full institutional record after Google sign-in. */
+export function getOwnerEmails(): string[] {
+  return (import.meta.env.VITE_OWNER_EMAILS ?? "")
+    .split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean);
+}
+
 /** Warn once in production if env looks misconfigured (does not block the app). */
 export function assertProductionEnv(): void {
   if (!import.meta.env.PROD) {

@@ -1,77 +1,84 @@
 @import "tailwindcss";
 @import "@fontsource/atkinson-hyperlegible/400.css";
 @import "@fontsource/atkinson-hyperlegible/700.css";
+@import "@fontsource/fraunces/latin-500.css";
+@import "@fontsource/fraunces/latin-600.css";
 
 /*
- * Accessphere design tokens — civic accessibility platform.
- * See docs/DESIGN_TOKENS.md for semantics and contrast notes.
+ * Accessphere — warm ivory field, forest green, charcoal, sage, clay.
+ * Body type is Atkinson Hyperlegible. Headings are Fraunces.
  */
 @theme {
   --font-sans: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
 
-  --color-bg: #f3efe6;
-  --color-bg-subtle: #e6e0d4;
-  --color-fg: #1a1814;
-  --color-fg-muted: #3f3a32;
-  --color-fg-subtle: #5c564c;
+  --color-bg: #f3eee4;
+  --color-bg-subtle: #e7dfd0;
+  --color-fg: #24211c;
+  --color-fg-muted: #4a453c;
+  --color-fg-subtle: #5e584e;
 
-  --color-surface: #fffcf7;
-  --color-surface-raised: #fffcf7;
-  --color-surface-hover: #f6f1e7;
-  --color-surface-inset: #f7f3eb;
+  --color-surface: #fbf7f0;
+  --color-surface-raised: #fffdf8;
+  --color-surface-hover: #f3ecdf;
+  --color-surface-inset: #efe8db;
 
-  --color-border: #d4cbb8;
-  --color-border-strong: #8d8372;
+  --color-border: #d9d0c0;
+  --color-border-strong: #8f8676;
 
-  --color-navy: #1c2430;
-  --color-navy-muted: #e7e2d6;
+  --color-navy: #1b3328;
+  --color-navy-muted: #e4ebe3;
 
-  --color-primary: #1c2430;
-  --color-primary-hover: #0f141b;
-  --color-primary-fg: #fffcf7;
-  --color-primary-muted: #e7e2d6;
+  --color-primary: #1b3328;
+  --color-primary-hover: #12241c;
+  --color-primary-fg: #f7f3ea;
+  --color-primary-muted: #e4ebe3;
 
-  --color-accent: #8c3d2a;
-  --color-accent-muted: #f3e4dc;
+  --color-accent: #8f4e32;
+  --color-accent-muted: #f4e6dc;
 
-  --color-success: #047857;
-  --color-success-bg: #ecfdf5;
-  --color-success-border: #6ee7b7;
+  --color-sage: #dfe8d8;
+  --color-sage-deep: #3e5344;
 
-  --color-warning: #b45309;
-  --color-warning-bg: #fffbeb;
-  --color-warning-border: #fcd34d;
+  --color-success: #1d6b45;
+  --color-success-bg: #e7f3ec;
+  --color-success-border: #8fbfa4;
 
-  --color-danger: #b91c1c;
-  --color-danger-bg: #fef2f2;
-  --color-danger-border: #fca5a5;
-  --color-danger-fg: #ffffff;
-  --color-danger-hover: #991b1b;
+  --color-warning: #8a5a12;
+  --color-warning-bg: #f8f0e2;
+  --color-warning-border: #e2c48a;
 
-  --color-active: #1c2430;
-  --color-active-bg: #e7e2d6;
+  --color-danger: #8f2d2d;
+  --color-danger-bg: #f8ecec;
+  --color-danger-border: #e2aaaa;
+  --color-danger-fg: #fffdf8;
+  --color-danger-hover: #742424;
 
-  --color-focus: #8c3d2a;
+  --color-active: #1b3328;
+  --color-active-bg: #e4ebe3;
 
-  --color-stop: #b91c1c;
-  --color-stop-fg: #ffffff;
-  --color-stop-hover: #991b1b;
+  --color-focus: #8f4e32;
 
-  --color-fg-hover: #020617;
+  --color-stop: #8f2d2d;
+  --color-stop-fg: #fffdf8;
+  --color-stop-hover: #742424;
 
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-lg: 0;
-  --radius-xl: 0;
+  --color-fg-hover: #161410;
 
-  --shadow-sm: none;
-  --shadow-md: none;
+  --radius-sm: 0.2rem;
+  --radius-md: 0.35rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.7rem;
+
+  --shadow-sm: 0 1px 1px rgb(36 33 28 / 0.04), 0 10px 24px rgb(27 51 40 / 0.06);
+  --shadow-md: 0 16px 40px rgb(27 51 40 / 0.1);
 }
 
 @utility panel {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
 }
 
 html,
@@ -81,27 +88,55 @@ body,
   min-height: 100dvh;
 }
 
+#main-content :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  color: var(--color-navy);
+}
+
+#main-content .bg-navy :is(h1, h2, h3) {
+  color: var(--color-primary-fg);
+}
+
 #main-content h1 {
-  font-size: 1.75rem;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.05rem, 1.35rem + 1.8vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.08;
+}
+
+#main-content h2 {
+  font-size: clamp(1.35rem, 1.15rem + 0.45vw, 1.85rem);
+  line-height: 1.18;
 }
 
 #main-content input,
 #main-content select,
 #main-content textarea {
-  border-radius: 0;
-  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-raised);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+#main-content input:hover,
+#main-content select:hover,
+#main-content textarea:hover {
+  border-color: var(--color-sage-deep);
 }
 
 body {
   margin: 0;
   overflow-x: hidden;
-  background: var(--color-bg);
+  background:
+    radial-gradient(980px 420px at 108% -8%, rgb(223 232 216 / 0.95), transparent 62%),
+    var(--color-bg);
   color: var(--color-fg);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
-  line-height: 1.55;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -149,8 +184,11 @@ html.a11y-high-contrast {
   --color-border-strong: #000000;
   --color-primary: #1e3a8a;
   --color-primary-hover: #172554;
+  --color-navy: #000000;
   --color-surface: #ffffff;
   --color-surface-inset: #f5f5f5;
+  --shadow-sm: none;
+  --shadow-md: none;
 }
 
 .leaflet-container {

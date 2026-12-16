@@ -12,7 +12,7 @@ export function BarList({
             <span className="font-medium text-fg">{item.label}</span>
             <span className="tabular-nums text-fg-muted">{item.value}</span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-bg-subtle">
+          <div className="h-1.5 overflow-hidden rounded-full bg-sage">
             <div
               className="h-full rounded-full bg-primary"
               style={{ width: `${Math.round((item.value / max) * 100)}%` }}
