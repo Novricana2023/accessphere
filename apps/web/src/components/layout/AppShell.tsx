@@ -5,14 +5,17 @@ import { InstallPrompt } from "@/components/pwa/InstallPrompt";
 import { SwUpdateBanner } from "@/components/pwa/SwUpdateBanner";
 import { VoiceControl } from "@/components/VoiceControl";
 import { Button } from "@/components/ui/button";
-import { APP_HEADER_TITLE } from "@/app/brand";
+import { APP_HEADER_TITLE, APP_TAGLINE } from "@/app/brand";
 import { useMaraSession, useMaraSpeechUi } from "@/app/runtime";
 import { cn } from "@/lib/utils";
-import { Bot, Settings } from "lucide-react";
-import type { ReactNode } from "react";
+import { PLATFORM_NAV, ROLE_LABELS } from "@/platform/navigation";
+import { usePlatform } from "@/platform/PlatformContext";
+import type { PlatformRole } from "@/platform/types";
+import { Menu, PanelLeftClose, PanelLeftOpen, Settings, X } from "lucide-react";
+import { useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
-const ASSIST_PATHS = new Set(["/vision", "/read", "/navigate"]);
+const ASSIST_PATHS = new Set(["/vision", "/read", "/navigate", "/assist"]);
 
 function modeLabel(mode: "idle" | "assist" | "communicate"): string | null {
   if (mode === "assist") {
@@ -28,11 +31,19 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { mode, prefs, stop } = useMaraSession();
   const { assertiveMessage, politeMessage, assertiveNonce, politeNonce, lastAnnouncement } =
     useMaraSpeechUi();
+  const { role, setRole } = usePlatform();
   const location = useLocation();
+  const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const liveEnabled = prefs.ttsMode === "aria-live" || prefs.ttsMode === "both";
   const showAssistVoice = ASSIST_PATHS.has(location.pathname);
   const runningLabel = modeLabel(mode);
+  const wideMain =
+    location.pathname === "/map" ||
+    location.pathname === "/intelligence" ||
+    location.pathname === "/data" ||
+    location.pathname === "/reports";
 
   return (
     <div className="min-h-dvh overflow-x-hidden bg-bg text-fg">
@@ -52,89 +63,192 @@ export function AppShell({ children }: { children: ReactNode }) {
       <InstallPrompt />
       <ConnectivityBanner />
 
-      <header className="border-b border-border bg-surface pt-[max(0px,env(safe-area-inset-top))]">
-        <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-3 ps-[max(1rem,env(safe-area-inset-left))] pe-[max(1rem,env(safe-area-inset-right))] sm:px-6 sm:py-4">
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+      <div className="flex min-h-dvh">
+        {mobileOpen ? (
+          <button
+            type="button"
+            className="fixed inset-0 z-30 bg-navy/40 md:hidden"
+            aria-label="Close navigation"
+            onClick={() => setMobileOpen(false)}
+          />
+        ) : null}
+
+        <aside
+          className={cn(
+            "fixed inset-y-0 left-0 z-40 flex w-[17rem] flex-col border-r border-border bg-navy text-white transition-transform md:static md:translate-x-0",
+            mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0",
+            collapsed ? "md:w-[4.75rem]" : "md:w-[17rem]",
+          )}
+        >
+          <div className="flex items-center justify-between gap-2 border-b border-white/10 px-3 py-4">
             <Link
               to="/"
-              aria-label={`${APP_HEADER_TITLE} home`}
-              className="inline-flex min-h-12 items-center gap-2 py-2 text-xl font-bold leading-tight tracking-tight text-primary no-underline sm:gap-2.5 sm:text-2xl"
+              className="min-w-0 text-white no-underline"
+              onClick={() => setMobileOpen(false)}
             >
-              <span className="text-lg leading-none sm:text-xl" aria-hidden>
-                ✨
-              </span>
-              <span>{APP_HEADER_TITLE}</span>
-              <Bot
-                className="h-5 w-5 shrink-0 text-primary/90 sm:h-6 sm:w-6"
-                strokeWidth={2}
-                aria-hidden
-              />
-            </Link>
-            <div className="flex flex-wrap items-center gap-2">
-              {runningLabel ? (
-                <span
-                  className="rounded-md border border-primary/25 bg-active-bg px-3 py-2 text-sm font-semibold text-primary sm:text-base"
-                  role="status"
-                >
-                  {runningLabel}
-                </span>
+              <p className={cn("text-lg font-bold tracking-tight", collapsed && "md:hidden")}>
+                {APP_HEADER_TITLE}
+              </p>
+              <p className={cn("text-xs text-white/70", collapsed && "md:hidden")}>{APP_TAGLINE}</p>
+              {collapsed ? (
+                <p className="hidden text-center text-sm font-bold md:block" aria-hidden>
+                  A
+                </p>
               ) : null}
-              <NavLink
-                to="/settings"
-                className={({ isActive }) =>
-                  cn(
-                    "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 text-base font-semibold text-fg no-underline",
-                    isActive
-                      ? "border-primary bg-primary-muted text-primary"
-                      : "[@media(hover:hover)]:hover:bg-surface-hover",
-                  )
-                }
-              >
-                <Settings className="size-5 shrink-0" aria-hidden />
-                Settings
-              </NavLink>
-              {mode !== "idle" ? (
-                <Button
-                  variant="danger"
-                  disabled={false}
-                  onClick={() => {
-                    void stop();
-                  }}
-                >
-                  Stop session
-                </Button>
+            </Link>
+            <button
+              type="button"
+              className="hidden min-h-10 min-w-10 items-center justify-center rounded-md text-white md:inline-flex"
+              onClick={() => setCollapsed((value) => !value)}
+              aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}
+            >
+              {collapsed ? (
+                <PanelLeftOpen className="size-5" />
+              ) : (
+                <PanelLeftClose className="size-5" />
+              )}
+            </button>
+            <button
+              type="button"
+              className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-md md:hidden"
+              onClick={() => setMobileOpen(false)}
+              aria-label="Close navigation"
+            >
+              <X className="size-5" />
+            </button>
+          </div>
+
+          <nav className="flex-1 overflow-y-auto p-2" aria-label="Platform">
+            <ul className="space-y-1">
+              {PLATFORM_NAV.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <li key={item.to}>
+                    <NavLink
+                      to={item.to}
+                      end={item.to === "/"}
+                      onClick={() => setMobileOpen(false)}
+                      title={item.label}
+                      className={({ isActive }) =>
+                        cn(
+                          "flex min-h-12 items-center gap-3 rounded-lg px-3 text-sm font-semibold no-underline",
+                          isActive
+                            ? "bg-white/15 text-white"
+                            : "text-white/80 [@media(hover:hover)]:hover:bg-white/10",
+                        )
+                      }
+                    >
+                      <Icon className="size-5 shrink-0" aria-hidden />
+                      <span className={cn(collapsed && "md:sr-only")}>{item.label}</span>
+                    </NavLink>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className={cn("border-t border-white/10 p-3", collapsed && "md:hidden")}>
+            <label htmlFor="demo-role" className="text-xs font-semibold text-white/70">
+              Demonstration role
+            </label>
+            <select
+              id="demo-role"
+              className="mt-2 w-full rounded-md border border-white/20 bg-navy px-2 py-2 text-sm text-white"
+              value={role}
+              onChange={(event) => setRole(event.target.value as PlatformRole)}
+            >
+              {(Object.keys(ROLE_LABELS) as PlatformRole[]).map((key) => (
+                <option key={key} value={key}>
+                  {ROLE_LABELS[key]}
+                </option>
+              ))}
+            </select>
+          </div>
+        </aside>
+
+        <div className="flex min-w-0 flex-1 flex-col">
+          <header className="border-b border-border bg-surface pt-[max(0px,env(safe-area-inset-top))]">
+            <div className="flex flex-col gap-3 px-4 py-3 ps-[max(1rem,env(safe-area-inset-left))] pe-[max(1rem,env(safe-area-inset-right))] sm:px-6">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-lg border border-border md:hidden"
+                    onClick={() => setMobileOpen(true)}
+                    aria-label="Open navigation"
+                  >
+                    <Menu className="size-5" />
+                  </button>
+                  <p className="text-sm font-semibold text-fg-muted md:hidden">{APP_HEADER_TITLE}</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {runningLabel ? (
+                    <span
+                      className="rounded-md border border-primary/25 bg-active-bg px-3 py-2 text-sm font-semibold text-primary"
+                      role="status"
+                    >
+                      {runningLabel}
+                    </span>
+                  ) : null}
+                  <NavLink
+                    to="/settings"
+                    className={({ isActive }) =>
+                      cn(
+                        "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 text-base font-semibold text-fg no-underline",
+                        isActive
+                          ? "border-primary bg-primary-muted text-primary"
+                          : "[@media(hover:hover)]:hover:bg-surface-hover",
+                      )
+                    }
+                  >
+                    <Settings className="size-5 shrink-0" aria-hidden />
+                    Settings
+                  </NavLink>
+                  {mode !== "idle" ? (
+                    <Button
+                      variant="danger"
+                      onClick={() => {
+                        void stop();
+                      }}
+                    >
+                      Stop session
+                    </Button>
+                  ) : null}
+                </div>
+              </div>
+              {showAssistVoice ? <VoiceControl /> : null}
+              {location.pathname === "/sign" ? (
+                <p className="text-base leading-relaxed text-fg-muted">
+                  Voice commands are off on this screen. Use{" "}
+                  <strong className="font-semibold text-fg">Start partner listening</strong> below
+                  for captions.
+                </p>
               ) : null}
             </div>
-          </div>
+          </header>
 
-          {showAssistVoice ? <VoiceControl /> : null}
-          {location.pathname === "/sign" ? (
-            <p className="text-base leading-relaxed text-fg-muted">
-              Voice commands are off on this screen. Use{" "}
-              <strong className="font-semibold text-fg">Start partner listening</strong> below
-              for captions.
-            </p>
+          <main
+            id="main-content"
+            className={cn(
+              "mx-auto w-full flex-1 px-4 py-6 ps-[max(1rem,env(safe-area-inset-left))] pe-[max(1rem,env(safe-area-inset-right))] sm:px-6 sm:py-8",
+              wideMain ? "max-w-7xl" : "max-w-6xl",
+            )}
+          >
+            {children}
+          </main>
+
+          {lastAnnouncement ? (
+            <footer className="border-t border-border bg-surface-inset pb-[max(1rem,env(safe-area-inset-bottom))]">
+              <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+                <p className="text-sm font-semibold text-fg-muted">Last spoken</p>
+                <p className="mt-1 text-lg leading-relaxed text-fg" aria-live="off">
+                  {lastAnnouncement}
+                </p>
+              </div>
+            </footer>
           ) : null}
         </div>
-      </header>
-
-      <main
-        id="main-content"
-        className="mx-auto max-w-5xl px-4 py-8 ps-[max(1rem,env(safe-area-inset-left))] pe-[max(1rem,env(safe-area-inset-right))] sm:px-6 sm:py-10"
-      >
-        {children}
-      </main>
-
-      {lastAnnouncement ? (
-        <footer className="border-t border-border bg-surface-inset pb-[max(1rem,env(safe-area-inset-bottom))]">
-          <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6">
-            <p className="text-sm font-semibold text-fg-muted">Last spoken</p>
-            <p className="mt-1 text-lg leading-relaxed text-fg" aria-live="off">
-              {lastAnnouncement}
-            </p>
-          </div>
-        </footer>
-      ) : null}
+      </div>
     </div>
   );
 }

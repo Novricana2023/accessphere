@@ -26,6 +26,8 @@ npm run build
 
 Performance constraints, the device matrix, and what cannot work on iOS Safari are documented in `docs/PERFORMANCE.md`.
 
+**Presenting the app to a non-technical audience?** See [`docs/PRESENTATION_GUIDE.md`](docs/PRESENTATION_GUIDE.md) (what it does, how it works, technologies, demo script, FAQ).
+
 From the repository root (npm workspaces):
 
 ```bash

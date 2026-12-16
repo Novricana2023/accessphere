@@ -47,7 +47,7 @@ export default defineConfig({
         name: APP_NAME,
         short_name: APP_NAME_SHORT,
         description: APP_DESCRIPTION,
-        theme_color: "#0c5c6e",
+        theme_color: "#0b1f3a",
         background_color: "#f4f6f9",
         display: "standalone",
         display_override: ["standalone", "browser"],

@@ -148,7 +148,7 @@ export class SpeechManager {
   testSignSpeechOutput(): void {
     this.primeAudio();
     this.announceSystem(
-      "Tafsiri speech is working. Signed words will be spoken like this.",
+      "Accessphere speech is working. Signed words will be spoken like this.",
       false,
     );
   }

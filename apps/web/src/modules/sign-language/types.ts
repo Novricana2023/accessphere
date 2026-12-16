@@ -69,7 +69,7 @@ export const LANDMARKS_MISSING_REASON =
   `Hand tracking is unavailable. MediaPipe assets failed to load. ${APP_NAME} will not guess signs.`;
 
 export const EXPERIMENTAL_BANNER =
-  "Experimental. One sign at a time from the vocabulary list only, not full sentence translation. When trained weights are missing, Tafsiri uses basic hand-shape detection for ASL (HELP: closed fist on flat palm, both hands visible).";
+  "Experimental. One sign at a time from the vocabulary list only, not full sentence translation. When trained weights are missing, Accessphere uses basic hand-shape detection for ASL (HELP: closed fist on flat palm, both hands visible).";
 
 export const SIGN_SPOKEN_OUTPUT_HINT =
   "For the partner to hear words: use Test speaker, then tap Speak below any word if signing alone does not trigger speech. Settings → Spoken output → Both, volume up.";
