@@ -19,7 +19,7 @@ export function HomePage() {
 
   return (
     <div className="space-y-8">
-      <section className="overflow-hidden rounded-xl border border-border bg-surface">
+      <section className="overflow-hidden border border-border bg-surface">
         <img
           src="/features/accessphere-cover-v2.jpg"
           alt="People at a step-free public entrance: one using a white cane on tactile paving, one using a wheelchair, two people using sign language, and one person reading text on a phone."
@@ -29,7 +29,7 @@ export function HomePage() {
         />
         <div className="px-5 py-8 sm:px-8">
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">{APP_TAGLINE}</p>
-          <h1 className="mt-2 max-w-3xl text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+          <h1 className="mt-2 max-w-3xl font-bold tracking-tight text-navy">
             {APP_NAME} connects people, public infrastructure, institutions, and governments around
             disability inclusion.
           </h1>

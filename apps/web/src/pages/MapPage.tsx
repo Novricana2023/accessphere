@@ -54,7 +54,7 @@ export function MapPage() {
   return (
     <div className="space-y-6">
       <header className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight text-navy">Accessibility map</h1>
+        <h1 className="font-bold tracking-tight text-navy">Accessibility map</h1>
         <p className="max-w-3xl text-lg text-fg-muted">
           Interactive map of demonstration public facilities across selected African countries.
           Malawi is the primary demonstration environment. Other countries show sample points only.

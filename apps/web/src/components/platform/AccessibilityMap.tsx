@@ -43,7 +43,7 @@ export function AccessibilityMap({
     : "https://www.google.com/maps";
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-surface">
+    <div className="overflow-hidden border border-border bg-surface">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
         <p className="text-sm font-semibold text-navy">
           Google Maps
@@ -61,7 +61,7 @@ export function AccessibilityMap({
       <iframe
         title={selected ? `Google Maps: ${selected.name}` : "Google Maps of Africa"}
         src={src}
-        className="h-[min(70vh,32rem)] w-full border-0"
+        className="h-[min(72vh,40rem)] w-full border-0"
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
       />

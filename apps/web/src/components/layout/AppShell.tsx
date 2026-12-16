@@ -67,7 +67,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {mobileOpen ? (
           <button
             type="button"
-            className="fixed inset-0 z-30 bg-navy/40 md:hidden"
+            className="fixed inset-0 z-30 bg-navy/50 md:hidden"
             aria-label="Close navigation"
             onClick={() => setMobileOpen(false)}
           />
@@ -75,21 +75,21 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <aside
           className={cn(
-            "fixed inset-y-0 left-0 z-40 flex w-[17rem] flex-col border-r border-border bg-navy text-white transition-transform md:static md:translate-x-0",
+            "fixed inset-y-0 left-0 z-40 flex w-[16.5rem] flex-col border-r border-border bg-surface text-fg transition-transform md:static md:translate-x-0",
             mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0",
             collapsed ? "md:w-[4.75rem]" : "md:w-[17rem]",
           )}
         >
-          <div className="flex items-center justify-between gap-2 border-b border-white/10 px-3 py-4">
+          <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-4">
             <Link
               to="/"
-              className="min-w-0 text-white no-underline"
+              className="min-w-0 text-fg no-underline"
               onClick={() => setMobileOpen(false)}
             >
-              <p className={cn("text-lg font-bold tracking-tight", collapsed && "md:hidden")}>
+              <p className={cn("text-base font-bold tracking-tight", collapsed && "md:hidden")}>
                 {APP_HEADER_TITLE}
               </p>
-              <p className={cn("text-xs text-white/70", collapsed && "md:hidden")}>{APP_TAGLINE}</p>
+              <p className={cn("text-xs text-fg-muted", collapsed && "md:hidden")}>{APP_TAGLINE}</p>
               {collapsed ? (
                 <p className="hidden text-center text-sm font-bold md:block" aria-hidden>
                   A
@@ -98,7 +98,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </Link>
             <button
               type="button"
-              className="hidden min-h-10 min-w-10 items-center justify-center rounded-md text-white md:inline-flex"
+              className="hidden min-h-10 min-w-10 items-center justify-center text-fg md:inline-flex"
               onClick={() => setCollapsed((value) => !value)}
               aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}
             >
@@ -131,10 +131,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                       title={item.label}
                       className={({ isActive }) =>
                         cn(
-                          "flex min-h-12 items-center gap-3 rounded-lg px-3 text-sm font-semibold no-underline",
+                          "flex min-h-11 items-center gap-3 border-s-2 px-3 text-sm font-medium no-underline",
                           isActive
-                            ? "bg-white/15 text-white"
-                            : "text-white/80 [@media(hover:hover)]:hover:bg-white/10",
+                            ? "border-accent bg-bg text-fg"
+                            : "border-transparent text-fg-muted [@media(hover:hover)]:hover:bg-surface-hover [@media(hover:hover)]:hover:text-fg",
                         )
                       }
                     >
@@ -147,13 +147,13 @@ export function AppShell({ children }: { children: ReactNode }) {
             </ul>
           </nav>
 
-          <div className={cn("border-t border-white/10 p-3", collapsed && "md:hidden")}>
-            <label htmlFor="demo-role" className="text-xs font-semibold text-white/70">
+          <div className={cn("border-t border-border p-3", collapsed && "md:hidden")}>
+            <label htmlFor="demo-role" className="text-xs font-semibold text-fg-muted">
               Demonstration role
             </label>
             <select
               id="demo-role"
-              className="mt-2 w-full rounded-md border border-white/20 bg-navy px-2 py-2 text-sm text-white"
+              className="mt-2 w-full border border-border bg-surface px-2 py-2 text-sm text-fg"
               value={role}
               onChange={(event) => setRole(event.target.value as PlatformRole)}
             >

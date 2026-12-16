@@ -13,7 +13,7 @@ export function StatCard({
     <Card>
       <CardBody className="space-y-1">
         <p className="text-sm font-semibold text-fg-muted">{label}</p>
-        <p className="text-3xl font-bold tracking-tight text-navy">{value}</p>
+        <p className="text-3xl font-normal tracking-tight text-navy tabular-nums">{value}</p>
         {hint ? <p className="text-sm leading-relaxed text-fg-muted">{hint}</p> : null}
       </CardBody>
     </Card>
